@@ -12,50 +12,17 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-    .game-container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 15px;
-      min-height: 100vh;
-    }
+    .game-container { max-width: 480px; margin: 0 auto; padding: 15px; min-height: 100vh; }
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* TITLE */
     .title-wrap { text-align: center; padding: 20px 0; }
-    .title-logo {
-      font-size: 2.6em;
-      color: #5D3A1A;
-      text-shadow: 3px 3px 0 #FFD700, 5px 5px 0 #c8a000;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-    .title-sub { font-size: 1.1em; color: #5D3A1A; margin-bottom: 18px; }
-    .title-cow { width: 220px; height: 165px; margin: 0 auto 18px; }
-    .coll-badge {
-      background: rgba(255,255,255,0.75);
-      border-radius: 20px;
-      padding: 10px 20px;
-      font-size: 1.1em;
-      color: #5D3A1A;
-      display: inline-block;
-      margin-bottom: 20px;
-    }
+    .title-logo { font-size: 2.4em; color: #5D3A1A; text-shadow: 3px 3px 0 #FFD700, 5px 5px 0 #c8a000; line-height: 1.3; margin-bottom: 8px; }
+    .title-sub { font-size: 1.1em; color: #5D3A1A; margin-bottom: 16px; }
+    .title-cow { width: 220px; height: 165px; margin: 0 auto 16px; }
+    .coll-badge { background: rgba(255,255,255,0.75); border-radius: 20px; padding: 10px 20px; font-size: 1.05em; color: #5D3A1A; display: inline-block; margin-bottom: 18px; }
 
-    /* BUTTONS */
-    .btn {
-      display: inline-block;
-      padding: 14px 32px;
-      font-size: 1.3em;
-      font-family: inherit;
-      font-weight: bold;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      position: relative;
-      top: 0;
-      transition: top 0.08s, box-shadow 0.08s;
-    }
+    .btn { display: inline-block; padding: 14px 30px; font-size: 1.25em; font-family: inherit; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; position: relative; top: 0; transition: top 0.08s, box-shadow 0.08s; }
     .btn-y { background: #FFD700; color: #5D3A1A; box-shadow: 0 6px 0 #B8860B; }
     .btn-y:active { top: 4px; box-shadow: 0 2px 0 #B8860B; }
     .btn-g { background: #98FB98; color: #1B5E20; box-shadow: 0 6px 0 #3CB371; }
@@ -64,229 +31,71 @@
     .btn-gray { background: #ddd; color: #555; box-shadow: 0 5px 0 #aaa; }
     .btn-gray:active { top: 4px; box-shadow: 0 1px 0 #aaa; }
 
-    /* QUIZ */
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255,255,255,0.75);
-      border-radius: 18px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
-      font-size: 1.1em;
-      color: #5D3A1A;
-      font-weight: bold;
-    }
-    .cow-display {
-      background: rgba(255,255,255,0.88);
-      border-radius: 22px;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-      margin-bottom: 14px;
-    }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.75); border-radius: 18px; padding: 10px 16px; margin-bottom: 14px; font-size: 1.05em; color: #5D3A1A; font-weight: bold; }
+    .cow-display { background: rgba(255,255,255,0.88); border-radius: 22px; padding: 16px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.1); margin-bottom: 14px; }
     .cow-display svg { width: 240px; height: 180px; }
-    .quiz-q {
-      font-size: 1.25em;
-      font-weight: bold;
-      color: #5D3A1A;
-      text-align: center;
-      background: rgba(255,255,255,0.7);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 14px;
-    }
-    .answers-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .ans-btn {
-      padding: 18px 8px;
-      font-size: 1.15em;
-      font-family: inherit;
-      font-weight: bold;
-      border: none;
-      border-radius: 18px;
-      cursor: pointer;
-      background: white;
-      color: #5D3A1A;
-      box-shadow: 0 5px 0 #ccc;
-      position: relative;
-      top: 0;
-      transition: top 0.08s, box-shadow 0.08s;
-    }
+    .quiz-q { font-size: 1.2em; font-weight: bold; color: #5D3A1A; text-align: center; background: rgba(255,255,255,0.7); border-radius: 14px; padding: 10px; margin-bottom: 14px; }
+    .answers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ans-btn { padding: 16px 8px; font-size: 1.05em; font-family: inherit; font-weight: bold; border: none; border-radius: 18px; cursor: pointer; background: white; color: #5D3A1A; box-shadow: 0 5px 0 #ccc; position: relative; top: 0; transition: top 0.08s, box-shadow 0.08s; }
     .ans-btn:active:not(:disabled) { top: 4px; box-shadow: 0 1px 0 #ccc; }
     .ans-btn.ok { background: #90EE90; box-shadow: 0 5px 0 #3CB371; color: #1B5E20; }
     .ans-btn.ng { background: #FFB6C1; box-shadow: 0 5px 0 #F06292; color: #880E4F; }
     .ans-btn:disabled { cursor: default; }
 
-    /* RESULT OVERLAY */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-    }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; }
     .overlay.active { display: flex; }
-    .result-card {
-      background: white;
-      border-radius: 28px;
-      padding: 24px 20px;
-      max-width: 380px;
-      width: 92%;
-      text-align: center;
-      animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
-    }
-    @keyframes popIn {
-      from { transform: scale(0.4); opacity: 0; }
-      to   { transform: scale(1);   opacity: 1; }
-    }
-    .res-emoji { font-size: 2.8em; margin-bottom: 6px; }
-    .res-title { font-size: 2em; font-weight: bold; margin-bottom: 10px; }
+    .result-card { background: white; border-radius: 28px; padding: 22px 18px; max-width: 380px; width: 92%; text-align: center; animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1); max-height: 90vh; overflow-y: auto; }
+    @keyframes popIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .res-emoji { font-size: 2.6em; margin-bottom: 4px; }
+    .res-title { font-size: 1.8em; font-weight: bold; margin-bottom: 8px; }
     .res-ok .res-title { color: #2E7D32; }
     .res-ng .res-title { color: #C62828; }
-    .res-cowname { font-size: 1.5em; font-weight: bold; color: #5D3A1A; margin-bottom: 4px; }
-    .res-country { font-size: 1.05em; color: #666; margin-bottom: 10px; }
-    .res-fact {
-      background: #FFF9C4;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.95em;
-      color: #5D3A1A;
-      line-height: 1.7;
-      text-align: left;
-      margin-bottom: 14px;
-      white-space: pre-line;
-    }
-    .new-badge {
-      display: inline-block;
-      background: #FFD700;
-      color: #5D3A1A;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 1em;
-      margin-bottom: 12px;
-      animation: pulse 0.7s infinite alternate;
-    }
+    .res-cowname { font-size: 1.4em; font-weight: bold; color: #5D3A1A; margin-bottom: 3px; }
+    .res-country { font-size: 1em; color: #666; margin-bottom: 8px; }
+    .res-fact { background: #FFF9C4; border-radius: 14px; padding: 10px 12px; font-size: 0.9em; color: #5D3A1A; line-height: 1.7; text-align: left; margin-bottom: 12px; white-space: pre-line; }
+    .new-badge { display: inline-block; background: #FFD700; color: #5D3A1A; padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 0.95em; margin-bottom: 10px; animation: pulse 0.7s infinite alternate; }
     @keyframes pulse { from { transform:scale(1); } to { transform:scale(1.06); } }
 
-    /* COLLECTION */
-    .coll-header { text-align: center; margin-bottom: 16px; }
-    .coll-title { font-size: 1.8em; font-weight: bold; color: #5D3A1A; }
-    .coll-count {
-      background: rgba(255,255,255,0.75);
-      border-radius: 18px;
-      padding: 7px 18px;
-      font-size: 1.05em;
-      color: #5D3A1A;
-      display: inline-block;
-      margin-top: 6px;
-    }
-    .coll-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 90px;
-    }
-    .cow-card {
-      background: white;
-      border-radius: 18px;
-      padding: 14px 8px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
+    .coll-header { text-align: center; margin-bottom: 14px; }
+    .coll-title { font-size: 1.7em; font-weight: bold; color: #5D3A1A; }
+    .coll-count { background: rgba(255,255,255,0.75); border-radius: 18px; padding: 7px 18px; font-size: 1em; color: #5D3A1A; display: inline-block; margin-top: 6px; }
+    .coll-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 90px; }
+    .cow-card { background: white; border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.12); cursor: pointer; transition: transform 0.15s; }
     .cow-card:active { transform: scale(0.95); }
     .cow-card.locked { background: #e8e8e8; cursor: default; }
-    .cow-card.locked svg { filter: grayscale(1) opacity(0.25); }
+    .cow-card.locked svg { filter: grayscale(1) opacity(0.2); }
     .cow-card.locked .card-name { color: #bbb; }
-    .cow-card svg { width: 120px; height: 90px; }
-    .card-name { font-size: 1em; font-weight: bold; color: #5D3A1A; margin-top: 4px; }
-    .card-sub { font-size: 0.8em; color: #999; }
+    .cow-card svg { width: 90px; height: 68px; }
+    .card-name { font-size: 0.78em; font-weight: bold; color: #5D3A1A; margin-top: 3px; }
+    .card-sub { font-size: 0.68em; color: #999; }
 
-    /* BOTTOM NAV */
-    .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: none;
-      gap: 10px;
-      z-index: 50;
-    }
+    .bottom-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: none; gap: 10px; z-index: 50; }
     .bottom-nav.show { display: flex; }
 
-    /* MODAL */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-    }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; align-items: center; justify-content: center; }
     .modal-overlay.active { display: flex; }
-    .modal-card {
-      background: white;
-      border-radius: 26px;
-      padding: 22px 18px;
-      max-width: 360px;
-      width: 92%;
-      text-align: center;
-      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
-    }
+    .modal-card { background: white; border-radius: 26px; padding: 20px 16px; max-width: 360px; width: 92%; text-align: center; animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); max-height: 90vh; overflow-y: auto; }
     .modal-card svg { width: 180px; height: 135px; }
-    .modal-name { font-size: 1.7em; font-weight: bold; color: #5D3A1A; margin: 8px 0 2px; }
-    .modal-en { font-size: 0.95em; color: #999; margin-bottom: 4px; }
-    .modal-country { font-size: 1.1em; color: #555; margin-bottom: 12px; }
-    .modal-fact {
-      background: #FFF9C4;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.92em;
-      color: #5D3A1A;
-      line-height: 1.7;
-      text-align: left;
-      margin-bottom: 14px;
-      white-space: pre-line;
-    }
+    .modal-name { font-size: 1.5em; font-weight: bold; color: #5D3A1A; margin: 8px 0 2px; }
+    .modal-en { font-size: 0.9em; color: #999; margin-bottom: 4px; }
+    .modal-country { font-size: 1.05em; color: #555; margin-bottom: 10px; }
+    .modal-fact { background: #FFF9C4; border-radius: 12px; padding: 10px 12px; font-size: 0.88em; color: #5D3A1A; line-height: 1.7; text-align: left; margin-bottom: 12px; white-space: pre-line; }
 
-    /* CONFETTI */
-    .confetti-wrap {
-      position: fixed; inset: 0;
-      pointer-events: none;
-      z-index: 300;
-    }
-    .cp {
-      position: absolute;
-      border-radius: 2px;
-      animation: fall linear forwards;
-    }
-    @keyframes fall {
-      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-    }
+    .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 300; }
+    .cp { position: absolute; border-radius: 2px; animation: fall linear forwards; }
+    @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
   </style>
 </head>
 <body>
 <div class="confetti-wrap" id="confetti"></div>
-
 <div class="game-container">
 
-  <!-- TITLE -->
   <div class="screen active" id="scTitle">
     <div class="title-wrap">
       <div class="title-logo">🌍 せかいの うし<br>クイズ 🐄</div>
-      <div class="title-sub">なんびきの うしを しっているかな？</div>
+      <div class="title-sub">50しゅるいの うしが いるよ！あつめよう！</div>
       <div class="title-cow" id="titleCowSvg"></div>
-      <div class="coll-badge">📚 ずかん: <span id="titleCount">0</span> / 8 ひき</div>
+      <div class="coll-badge">📚 ずかん: <span id="titleCount">0</span> / 50 ひき</div>
       <br>
       <button class="btn btn-y" onclick="startQuiz()">▶ はじめる！</button>
       &nbsp;
@@ -294,11 +103,10 @@
     </div>
   </div>
 
-  <!-- QUIZ -->
   <div class="screen" id="scQuiz">
     <div class="quiz-header">
       <span>⭐ <span id="scoreDisp">0</span>てん</span>
-      <span>もんだい <span id="qNum">1</span> / 8</span>
+      <span><span id="qNum">1</span> / 10もん</span>
       <button class="btn btn-gray btn-sm" onclick="showTitle()">⬅もどる</button>
     </div>
     <div class="cow-display"><div id="quizCow"></div></div>
@@ -306,18 +114,16 @@
     <div class="answers-grid" id="answersGrid"></div>
   </div>
 
-  <!-- COLLECTION -->
   <div class="screen" id="scColl">
     <div class="coll-header">
       <div class="coll-title">📖 うしの ずかん</div>
-      <div class="coll-count"><span id="collCount">0</span> / 8 ひき あつめた！</div>
+      <div class="coll-count"><span id="collCount">0</span> / 50 ひき あつめた！</div>
     </div>
     <div class="coll-grid" id="collGrid"></div>
   </div>
 
-</div><!-- /game-container -->
+</div>
 
-<!-- RESULT OVERLAY -->
 <div class="overlay" id="resultOverlay">
   <div class="result-card" id="resultCard">
     <div class="res-emoji" id="resEmoji"></div>
@@ -331,7 +137,6 @@
   </div>
 </div>
 
-<!-- COW DETAIL MODAL -->
 <div class="modal-overlay" id="cowModal">
   <div class="modal-card">
     <div id="modalSvg"></div>
@@ -343,7 +148,6 @@
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
 <div class="bottom-nav" id="bottomNav">
   <button class="btn btn-y btn-sm" onclick="startQuiz()">▶ クイズ</button>
   <button class="btn btn-g btn-sm" onclick="showCollection()">📖 ずかん</button>
@@ -351,254 +155,350 @@
 </div>
 
 <script>
-// =========== COW DATA ===========
-const COWS = [
-  {
-    id:'holstein', name:'ホルスタイン', en:'Holstein', country:'オランダ 🇳🇱',
-    fact:'しろくろの まだらもようが トレードマーク！\nせかいで いちばん たくさん ミルクをくれる うしで、\n1にちに 30リットル いじょうも しぼれることがあるよ！'
-  },
-  {
-    id:'jersey', name:'ジャージー', en:'Jersey', country:'イギリス（ジャージー島） 🇬🇧',
-    fact:'ライトブラウンの かわいい うし。\nミルクの しぼうぶんが おおくて、\nこってりした おいしい バターや クリームが とれるよ！\nおめめが おおきくて くりくりしているのが とくちょう。'
-  },
-  {
-    id:'angus', name:'アンガス', en:'Aberdeen Angus', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
-    fact:'まっくろで ツノのない うし！\n「ポールド」といって、もとから ツノが はえないんだよ。\nやわらかくて おいしい おにくが とれることで ゆうめいで、\nアメリカや オーストラリアでも たくさん そだてられているよ！'
-  },
-  {
-    id:'hereford', name:'ヘレフォード', en:'Hereford', country:'イギリス（ヘレフォードシャー） 🇬🇧',
-    fact:'あかちゃいろの からだに、しろい かお！\nとてもおとなしい せいかくで、\nあつい ところも さむい ところも だいじょうぶな つよい うし。\nせかいじゅうで そだてられているよ！'
-  },
-  {
-    id:'highland', name:'ハイランドキャトル', en:'Highland Cattle', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
-    fact:'ふさふさの ながい かみの毛と、おおきな ツノが とくちょう！\nスコットランドの さむくて きびしい やまで くらしているよ。\nながい まえがみが かぜや あめから めを まもっているんだ。\nとってもかっこいい うしだよね！'
-  },
-  {
-    id:'brahman', name:'ブラフマン', en:'Brahman (Zebu)', country:'インド 🇮🇳',
-    fact:'せなかに おおきな こぶがある うし！\nこのこぶには しぼうが たくわえられていて、\nたべものが すくない ときの えいように なるんだ。\nインドでは うしは しんせいな いきものとして たいせつにされているよ。'
-  },
-  {
-    id:'wagyu', name:'くろげわしゅ（和牛）', en:'Wagyu / Japanese Black', country:'にほん 🇯🇵',
-    fact:'にほんが ほこる くろい うし！\nおにくに あぶらが サシのように はいっていて、\nせかいで いちばん おいしい うしにく といわれているよ。\n「まつさかぎゅう」「こうべぎゅう」が とくに ゆうめいだね！'
-  },
-  {
-    id:'longhorn', name:'テキサスロングホーン', en:'Texas Longhorn', country:'アメリカ 🇺🇸',
-    fact:'なんといっても ながーい ツノが すごい！\nりょうはしを あわせると 2メートル いじょうの ツノをもつ こも！\nアメリカの カウボーイと いっしょに くらしていた うしで、\nとても いきるちからが つよいよ。'
-  },
-];
+// =====================
+// PARAMETRIC COW DRAWER
+// =====================
+function genCow(p, W=240, H=180) {
+  const bc = p.body  || '#CCC';
+  const ac = p.acc   || '#555';
+  const hd = p.head  || bc;
+  const mc = p.muz   || '#F4C2A1';
+  const nc = p.nos   || '#a06040';
+  const hc = p.horn  || '#d4c060';
+  const ll = p.legLo || null;
 
-// =========== SVG DRAWINGS ===========
-function cowSVG(id, w=240, h=180) {
-  const s = {
-    holstein:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#222"/>
-      <ellipse cx="130" cy="100" rx="83" ry="48" fill="white" stroke="#222" stroke-width="2"/>
-      <ellipse cx="108" cy="80" rx="30" ry="22" fill="#222"/>
-      <ellipse cx="163" cy="92" rx="22" ry="17" fill="#222"/>
-      <ellipse cx="88" cy="110" rx="18" ry="13" fill="#222"/>
-      <ellipse cx="150" cy="112" rx="12" ry="10" fill="#222"/>
-      <ellipse cx="118" cy="148" rx="28" ry="13" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="159" r="3.5" fill="#e0919f"/><circle cx="120" cy="161" r="3.5" fill="#e0919f"/><circle cx="132" cy="159" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="141" width="14" height="35" rx="7" fill="white" stroke="#222" stroke-width="2"/>
-      <rect x="99" y="141" width="14" height="35" rx="7" fill="#222"/>
-      <rect x="150" y="141" width="14" height="35" rx="7" fill="#222"/>
-      <rect x="169" y="141" width="14" height="35" rx="7" fill="white" stroke="#222" stroke-width="2"/>
-      <ellipse cx="195" cy="90" rx="22" ry="28" fill="white" stroke="#222" stroke-width="2"/>
-      <ellipse cx="210" cy="70" rx="31" ry="28" fill="white" stroke="#222" stroke-width="2"/>
-      <ellipse cx="204" cy="62" rx="15" ry="13" fill="#222"/>
-      <ellipse cx="225" cy="86" rx="18" ry="13" fill="#F4C2A1" stroke="#d4a080" stroke-width="1.5"/>
-      <circle cx="219" cy="91" r="3" fill="#a06040"/><circle cx="229" cy="91" r="3" fill="#a06040"/>
-      <circle cx="205" cy="67" r="6" fill="white"/><circle cx="207" cy="67" r="3.8" fill="#111"/><circle cx="208.2" cy="66" r="1.2" fill="white"/>
-      <ellipse cx="190" cy="52" rx="10" ry="14" fill="white" stroke="#222" stroke-width="2" transform="rotate(-15 190 52)"/>
-      <ellipse cx="190" cy="52" rx="6" ry="9" fill="#FFB6C1" transform="rotate(-15 190 52)"/>
-      <path d="M196,47 Q190,36 198,30" stroke="#d4a060" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M212,45 Q220,34 216,26" stroke="#d4a060" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>`,
+  let s = `<svg viewBox="0 0 240 180" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
 
-    jersey:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#7B4F07" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#7B4F07"/>
-      <ellipse cx="130" cy="100" rx="79" ry="46" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <ellipse cx="125" cy="116" rx="52" ry="24" fill="#D4990F" opacity="0.5"/>
-      <ellipse cx="118" cy="147" rx="26" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="157" r="3.5" fill="#e0919f"/><circle cx="120" cy="159" r="3.5" fill="#e0919f"/><circle cx="132" cy="157" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="141" width="14" height="35" rx="7" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <rect x="99" y="141" width="14" height="35" rx="7" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <rect x="150" y="141" width="14" height="35" rx="7" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <rect x="169" y="141" width="14" height="35" rx="7" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <ellipse cx="195" cy="90" rx="21" ry="27" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <ellipse cx="211" cy="70" rx="33" ry="30" fill="#C8860A" stroke="#7B4F07" stroke-width="2"/>
-      <ellipse cx="225" cy="86" rx="18" ry="13" fill="#F4C2A1" stroke="#d4a080" stroke-width="1.5"/>
-      <circle cx="219" cy="91" r="3" fill="#7B4F07"/><circle cx="229" cy="91" r="3" fill="#7B4F07"/>
-      <circle cx="205" cy="65" r="9" fill="white"/><circle cx="207.5" cy="65" r="6" fill="#4a2800"/><circle cx="209" cy="63.5" r="1.8" fill="white"/>
-      <path d="M200,57 Q206,51 212,55" stroke="#4a2800" stroke-width="1.5" fill="none"/>
-      <ellipse cx="188" cy="52" rx="11" ry="15" fill="#C8860A" stroke="#7B4F07" stroke-width="2" transform="rotate(-15 188 52)"/>
-      <ellipse cx="188" cy="52" rx="7" ry="10" fill="#FFB6C1" transform="rotate(-15 188 52)"/>
-      <path d="M197,46 Q191,35 200,29" stroke="#d4a060" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M213,44 Q221,33 217,25" stroke="#d4a060" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </svg>`,
+  // tail
+  s += `<path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="${ac}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  s += `<ellipse cx="41" cy="31" rx="9" ry="7" fill="${p.pat==='spots'?(p.patC||ac):bc}"/>`;
 
-    angus:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#111"/>
-      <ellipse cx="130" cy="100" rx="86" ry="50" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <ellipse cx="118" cy="150" rx="27" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="160" r="3.5" fill="#e0919f"/><circle cx="120" cy="162" r="3.5" fill="#e0919f"/><circle cx="132" cy="160" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="142" width="15" height="34" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <rect x="99" y="142" width="15" height="34" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <rect x="150" y="142" width="15" height="34" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <rect x="169" y="142" width="15" height="34" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <ellipse cx="196" cy="89" rx="22" ry="28" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <ellipse cx="211" cy="68" rx="32" ry="29" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
-      <ellipse cx="227" cy="85" rx="18" ry="13" fill="#2a1a0a" stroke="#111" stroke-width="1.5"/>
-      <circle cx="221" cy="90" r="3.5" fill="#111"/><circle cx="231" cy="90" r="3.5" fill="#111"/>
-      <circle cx="205" cy="63" r="7" fill="#2a1a0a"/><circle cx="207" cy="63" r="4.5" fill="#080808"/><circle cx="208.5" cy="61.5" r="1.5" fill="white"/>
-      <ellipse cx="188" cy="50" rx="11" ry="15" fill="#1a1a1a" stroke="#000" stroke-width="2" transform="rotate(-10 188 50)"/>
-      <ellipse cx="188" cy="50" rx="7" ry="10" fill="#2a0a1a" transform="rotate(-10 188 50)"/>
-    </svg>`,
+  // hump
+  if (p.spc === 'hump') s += `<ellipse cx="152" cy="64" rx="33" ry="24" fill="${bc}" stroke="${ac}" stroke-width="2"/>`;
 
-    hereford:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#7B2A0A" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="white" stroke="#ccc" stroke-width="1.5"/>
-      <ellipse cx="130" cy="100" rx="83" ry="48" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <ellipse cx="125" cy="118" rx="54" ry="22" fill="white" opacity="0.65"/>
-      <ellipse cx="118" cy="147" rx="27" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="157" r="3.5" fill="#e0919f"/><circle cx="120" cy="159" r="3.5" fill="#e0919f"/><circle cx="132" cy="157" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="141" width="14" height="35" rx="7" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <rect x="80" y="158" width="14" height="18" rx="7" fill="white" stroke="#ddd" stroke-width="1"/>
-      <rect x="99" y="141" width="14" height="35" rx="7" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <rect x="99" y="158" width="14" height="18" rx="7" fill="white" stroke="#ddd" stroke-width="1"/>
-      <rect x="150" y="141" width="14" height="35" rx="7" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <rect x="150" y="158" width="14" height="18" rx="7" fill="white" stroke="#ddd" stroke-width="1"/>
-      <rect x="169" y="141" width="14" height="35" rx="7" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <rect x="169" y="158" width="14" height="18" rx="7" fill="white" stroke="#ddd" stroke-width="1"/>
-      <ellipse cx="195" cy="90" rx="22" ry="27" fill="#C04020" stroke="#7B2A0A" stroke-width="2"/>
-      <ellipse cx="211" cy="70" rx="32" ry="29" fill="white" stroke="#ccc" stroke-width="2"/>
-      <ellipse cx="226" cy="86" rx="18" ry="13" fill="#F4C2A1" stroke="#d4a080" stroke-width="1.5"/>
-      <circle cx="220" cy="91" r="3" fill="#C04020"/><circle cx="230" cy="91" r="3" fill="#C04020"/>
-      <circle cx="205" cy="65" r="7" fill="white" stroke="#ddd"/><circle cx="207" cy="65" r="4.5" fill="#3a1a00"/><circle cx="208.5" cy="63.5" r="1.5" fill="white"/>
-      <ellipse cx="190" cy="52" rx="10" ry="14" fill="white" stroke="#ccc" stroke-width="2" transform="rotate(-12 190 52)"/>
-      <ellipse cx="190" cy="52" rx="6" ry="9" fill="#FFB6C1" transform="rotate(-12 190 52)"/>
-      <path d="M198,47 Q188,33 197,25" stroke="#d4c060" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M214,45 Q224,31 220,22" stroke="#d4c060" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>`,
+  // body
+  const bRx = p.spc === 'muscle' ? 88 : 83;
+  const bRy = p.spc === 'muscle' ? 52 : 48;
+  s += `<ellipse cx="130" cy="100" rx="${bRx}" ry="${bRy}" fill="${bc}" stroke="${ac}" stroke-width="2"/>`;
 
-    highland:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#9B4E10" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="30" rx="12" ry="9" fill="#B85A14"/>
-      <ellipse cx="130" cy="100" rx="85" ry="50" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <path d="M60,148 Q65,162 70,149 Q75,163 80,149 Q85,163 90,149 Q95,163 100,149 Q105,163 110,149 Q115,163 120,149 Q125,163 130,149 Q135,163 140,149 Q145,163 150,149 Q155,163 160,149 Q165,163 170,149 Q175,163 178,149" stroke="#9B4E10" stroke-width="3" fill="none" opacity="0.85"/>
-      <ellipse cx="118" cy="149" rx="25" ry="11" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <rect x="80" y="142" width="14" height="34" rx="7" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <rect x="99" y="142" width="14" height="34" rx="7" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <rect x="150" y="142" width="14" height="34" rx="7" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <rect x="169" y="142" width="14" height="34" rx="7" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <ellipse cx="193" cy="90" rx="23" ry="30" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <ellipse cx="211" cy="68" rx="34" ry="31" fill="#C8640A" stroke="#9B4E10" stroke-width="2"/>
-      <path d="M183,50 Q191,72 202,78 Q212,82 222,78 Q230,74 234,68" stroke="#B85A14" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <path d="M186,46 Q194,66 206,72 Q216,76 226,71" stroke="#9B4E10" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
-      <ellipse cx="226" cy="88" rx="18" ry="13" fill="#F4C2A1" stroke="#d4a080" stroke-width="1.5"/>
-      <circle cx="220" cy="93" r="3" fill="#9B4E10"/><circle cx="230" cy="93" r="3" fill="#9B4E10"/>
-      <circle cx="205" cy="69" r="5" fill="#2a1a00"/><circle cx="206.5" cy="67.5" r="1.2" fill="white"/>
-      <ellipse cx="186" cy="55" rx="10" ry="14" fill="#C8640A" stroke="#9B4E10" stroke-width="2" transform="rotate(-15 186 55)"/>
-      <path d="M191,50 Q160,40 154,22 Q151,12 163,16" stroke="#d4c060" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-      <path d="M220,47 Q250,38 254,20 Q256,10 244,14" stroke="#d4c060" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-    </svg>`,
+  // body patterns
+  if (p.pat === 'spots' && p.patC) {
+    s += `<ellipse cx="108" cy="80" rx="28" ry="20" fill="${p.patC}"/>`;
+    s += `<ellipse cx="162" cy="92" rx="20" ry="16" fill="${p.patC}"/>`;
+    s += `<ellipse cx="88" cy="110" rx="16" ry="12" fill="${p.patC}"/>`;
+    s += `<ellipse cx="150" cy="112" rx="11" ry="9" fill="${p.patC}"/>`;
+  }
+  if (p.pat === 'belt' && p.patC) {
+    s += `<rect x="102" y="55" width="36" height="93" rx="10" fill="${p.patC}" opacity="0.9"/>`;
+  }
+  if (p.pat === 'belly' && p.patC) {
+    s += `<ellipse cx="126" cy="117" rx="54" ry="23" fill="${p.patC}" opacity="0.65"/>`;
+  }
+  if (p.pat === 'roan' && p.patC) {
+    const rPos = [[90,75],[130,65],[160,80],[80,100],[145,95],[110,110],[170,105],[100,90],[155,72],[75,85]];
+    rPos.forEach(([x,y]) => s += `<circle cx="${x}" cy="${y}" r="6" fill="${p.patC}" opacity="0.35"/>`);
+  }
 
-    brahman:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#707880" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#909898"/>
-      <ellipse cx="128" cy="105" rx="80" ry="46" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <ellipse cx="150" cy="65" rx="32" ry="24" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <path d="M176,125 Q186,148 191,153 Q196,158 196,147 Q201,160 206,149 Q206,145 199,124" fill="#A0A8B0" stroke="#808890" stroke-width="1.5"/>
-      <ellipse cx="112" cy="151" rx="26" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="102" cy="161" r="3.5" fill="#e0919f"/><circle cx="114" cy="163" r="3.5" fill="#e0919f"/><circle cx="126" cy="161" r="3.5" fill="#e0919f"/>
-      <rect x="78" y="144" width="14" height="34" rx="7" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <rect x="97" y="144" width="14" height="34" rx="7" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <rect x="148" y="144" width="14" height="34" rx="7" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <rect x="167" y="144" width="14" height="34" rx="7" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <ellipse cx="195" cy="92" rx="20" ry="28" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <ellipse cx="212" cy="72" rx="31" ry="27" fill="#B0B8C0" stroke="#808890" stroke-width="2"/>
-      <ellipse cx="229" cy="87" rx="17" ry="13" fill="#C8CADA" stroke="#909aa0" stroke-width="1.5"/>
-      <circle cx="223" cy="92" r="3.5" fill="#808890"/><circle cx="233" cy="92" r="3.5" fill="#808890"/>
-      <circle cx="204" cy="67" r="7" fill="white"/><circle cx="206" cy="67" r="4.5" fill="#2a2a3a"/><circle cx="207.5" cy="65.5" r="1.5" fill="white"/>
-      <ellipse cx="186" cy="63" rx="13" ry="20" fill="#B0B8C0" stroke="#808890" stroke-width="2" transform="rotate(20 186 63)"/>
-      <ellipse cx="186" cy="63" rx="8" ry="14" fill="#FFB6C1" transform="rotate(20 186 63)"/>
-      <path d="M200,50 Q197,37 206,31" stroke="#d4c070" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M219,48 Q225,35 221,27" stroke="#d4c070" stroke-width="4" fill="none" stroke-linecap="round"/>
-    </svg>`,
+  // long hair fringe bottom
+  if (p.spc === 'longhair') {
+    s += `<path d="M60,148 Q65,162 70,149 Q75,163 80,149 Q85,163 90,149 Q95,163 100,149 Q105,163 110,149 Q115,163 120,149 Q125,163 130,149 Q135,163 140,149 Q145,163 150,149 Q155,163 160,149 Q165,163 170,149 Q175,163 178,149" stroke="${ac}" stroke-width="3" fill="none" opacity="0.85"/>`;
+  }
 
-    wagyu:`<svg viewBox="0 0 240 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="28" cy="22" r="8" fill="#FFB7C5" opacity="0.55"/>
-      <circle cx="20" cy="15" r="5" fill="#FFB7C5" opacity="0.45"/>
-      <circle cx="36" cy="15" r="5" fill="#FFB7C5" opacity="0.45"/>
-      <text x="18" y="26" font-size="10" opacity="0.5">🌸</text>
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#222"/>
-      <ellipse cx="130" cy="100" rx="83" ry="48" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <ellipse cx="112" cy="77" rx="36" ry="14" fill="white" opacity="0.07"/>
-      <ellipse cx="118" cy="148" rx="27" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="158" r="3.5" fill="#e0919f"/><circle cx="120" cy="160" r="3.5" fill="#e0919f"/><circle cx="132" cy="158" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="141" width="14" height="35" rx="7" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <rect x="99" y="141" width="14" height="35" rx="7" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <rect x="150" y="141" width="14" height="35" rx="7" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <rect x="169" y="141" width="14" height="35" rx="7" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <ellipse cx="196" cy="90" rx="21" ry="27" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <ellipse cx="211" cy="70" rx="32" ry="28" fill="#18181f" stroke="#111" stroke-width="2"/>
-      <ellipse cx="227" cy="86" rx="18" ry="13" fill="#221212" stroke="#111" stroke-width="1.5"/>
-      <circle cx="221" cy="91" r="3.5" fill="#111"/><circle cx="231" cy="91" r="3.5" fill="#111"/>
-      <circle cx="205" cy="65" r="7" fill="#1a0808"/><circle cx="207" cy="65" r="5" fill="#080808"/><circle cx="208.5" cy="63.5" r="1.8" fill="white"/>
-      <path d="M200,59 Q206,53 212,57" stroke="#111" stroke-width="1.5" fill="none"/>
-      <ellipse cx="189" cy="52" rx="10" ry="14" fill="#18181f" stroke="#111" stroke-width="2" transform="rotate(-12 189 52)"/>
-      <ellipse cx="189" cy="52" rx="6" ry="9" fill="#2a1020" transform="rotate(-12 189 52)"/>
-      <path d="M198,47 Q191,35 200,28" stroke="#c8a850" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M214,45 Q222,33 218,25" stroke="#c8a850" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <circle cx="210" cy="160" r="11" fill="white" stroke="#eee" stroke-width="1" opacity="0.7"/>
-      <circle cx="210" cy="160" r="5.5" fill="#e60026" opacity="0.7"/>
-    </svg>`,
+  // udder
+  s += `<ellipse cx="118" cy="148" rx="27" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>`;
+  s += `<circle cx="108" cy="158" r="3.5" fill="#e0919f"/><circle cx="120" cy="160" r="3.5" fill="#e0919f"/><circle cx="132" cy="158" r="3.5" fill="#e0919f"/>`;
 
-    longhorn:`<svg viewBox="-25 0 290 180" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-      <path d="M55,97 Q34,68 44,46 Q49,38 42,34" stroke="#7B4A10" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <ellipse cx="41" cy="31" rx="9" ry="7" fill="#8B5A14"/>
-      <ellipse cx="130" cy="100" rx="83" ry="48" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <ellipse cx="104" cy="86" rx="25" ry="18" fill="#8B5A14" opacity="0.35"/>
-      <ellipse cx="154" cy="96" rx="20" ry="14" fill="#D4A040" opacity="0.4"/>
-      <ellipse cx="118" cy="148" rx="27" ry="12" fill="#FFB6C1" stroke="#e0919f" stroke-width="1.5"/>
-      <circle cx="108" cy="158" r="3.5" fill="#e0919f"/><circle cx="120" cy="160" r="3.5" fill="#e0919f"/><circle cx="132" cy="158" r="3.5" fill="#e0919f"/>
-      <rect x="80" y="141" width="14" height="35" rx="7" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <rect x="99" y="141" width="14" height="35" rx="7" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <rect x="150" y="141" width="14" height="35" rx="7" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <rect x="169" y="141" width="14" height="35" rx="7" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <ellipse cx="195" cy="90" rx="21" ry="27" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <ellipse cx="211" cy="70" rx="32" ry="28" fill="#C0862A" stroke="#7B4A10" stroke-width="2"/>
-      <ellipse cx="220" cy="78" rx="20" ry="18" fill="white" opacity="0.5"/>
-      <ellipse cx="226" cy="86" rx="18" ry="13" fill="#F4C2A1" stroke="#d4a080" stroke-width="1.5"/>
-      <circle cx="220" cy="91" r="3" fill="#7B4A10"/><circle cx="230" cy="91" r="3" fill="#7B4A10"/>
-      <circle cx="204" cy="66" r="7" fill="white"/><circle cx="206" cy="66" r="4.5" fill="#3a1a00"/><circle cx="207.5" cy="64.5" r="1.5" fill="white"/>
-      <ellipse cx="188" cy="53" rx="10" ry="14" fill="#C0862A" stroke="#7B4A10" stroke-width="2" transform="rotate(-12 188 53)"/>
-      <ellipse cx="188" cy="53" rx="6" ry="9" fill="#FFB6C1" transform="rotate(-12 188 53)"/>
-      <path d="M196,51 Q165,42 148,32 Q132,21 130,10" stroke="#d4c050" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M220,50 Q252,40 265,28 Q276,16 273,6" stroke="#d4c050" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <circle cx="130" cy="10" r="4.5" fill="#c0a030"/>
-      <circle cx="273" cy="6" r="4.5" fill="#c0a030"/>
-    </svg>`,
-  };
-  return s[id] || s['holstein'];
+  // legs
+  [[80,99],[150,169]].forEach(([x1,x2]) => {
+    [x1,x2].forEach(x => {
+      s += `<rect x="${x}" y="141" width="14" height="35" rx="7" fill="${bc}" stroke="${ac}" stroke-width="2"/>`;
+      if (ll) s += `<rect x="${x}" y="158" width="14" height="18" rx="7" fill="${ll}" stroke="${ll==='white'?'#ccc':ac}" stroke-width="1"/>`;
+    });
+  });
+
+  // dewlap
+  if (p.spc === 'hump') s += `<path d="M176,125 Q186,148 191,153 Q196,158 196,147 Q201,160 206,149 Q206,145 199,124" fill="${bc}" stroke="${ac}" stroke-width="1.5" opacity="0.85"/>`;
+
+  // neck + head
+  s += `<ellipse cx="195" cy="90" rx="21" ry="27" fill="${bc}" stroke="${ac}" stroke-width="2"/>`;
+  s += `<ellipse cx="211" cy="70" rx="32" ry="29" fill="${hd}" stroke="${ac}" stroke-width="2"/>`;
+
+  // head patterns
+  if (p.pat === 'spots' && p.patC) s += `<ellipse cx="205" cy="62" rx="13" ry="11" fill="${p.patC}"/>`;
+  if (p.headPat === 'white') s += `<ellipse cx="215" cy="72" rx="24" ry="22" fill="white" opacity="0.85"/>`;
+
+  // muzzle
+  s += `<ellipse cx="226" cy="86" rx="18" ry="13" fill="${mc}" stroke="${nc}" stroke-width="1.5"/>`;
+  s += `<circle cx="220" cy="91" r="3" fill="${nc}"/><circle cx="230" cy="91" r="3" fill="${nc}"/>`;
+
+  // eye
+  s += `<circle cx="205" cy="65" r="6.5" fill="white"/>`;
+  s += `<circle cx="207" cy="65" r="4.2" fill="#1a1a1a"/>`;
+  s += `<circle cx="208.2" cy="63.8" r="1.4" fill="white"/>`;
+
+  // ear
+  if (p.ear === 'droopy') {
+    s += `<ellipse cx="186" cy="63" rx="13" ry="20" fill="${bc}" stroke="${ac}" stroke-width="2" transform="rotate(20 186 63)"/>`;
+    s += `<ellipse cx="186" cy="63" rx="8" ry="14" fill="#FFB6C1" transform="rotate(20 186 63)"/>`;
+  } else {
+    s += `<ellipse cx="190" cy="52" rx="10" ry="14" fill="${bc}" stroke="${ac}" stroke-width="2" transform="rotate(-15 190 52)"/>`;
+    s += `<ellipse cx="190" cy="52" rx="6" ry="9" fill="#FFB6C1" transform="rotate(-15 190 52)"/>`;
+  }
+
+  // highland fringe
+  if (p.spc === 'longhair') {
+    s += `<path d="M183,50 Q191,72 202,78 Q212,82 222,78 Q230,74 234,68" stroke="${ac}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M186,46 Q194,66 206,72 Q216,76 226,71" stroke="${ac}" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>`;
+  }
+
+  // horns
+  const H_NONE = '';
+  const H_TINY = `<path d="M198,48 Q194,42 200,37" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M213,47 Q219,41 215,35" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const H_SM = `<path d="M196,47 Q190,36 198,30" stroke="${hc}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M212,45 Q220,34 216,26" stroke="${hc}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const H_MD = `<path d="M196,47 Q184,30 194,20" stroke="${hc}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M214,44 Q226,28 222,17" stroke="${hc}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  const H_LG = `<path d="M196,47 Q178,28 188,14 Q194,6 202,10" stroke="${hc}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M216,44 Q234,25 226,10 Q220,2 212,6" stroke="${hc}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  const H_HI = `<path d="M191,50 Q160,40 154,22 Q151,12 163,16" stroke="${hc}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M220,47 Q250,38 254,20 Q256,10 244,14" stroke="${hc}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+  const H_LH = `<path d="M196,51 Q165,42 148,32 Q132,20 130,8" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M220,50 Q240,42 238,26 Q236,14 226,12" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  const H_WT = `<path d="M196,50 Q174,28 178,8 Q182,-4 192,3" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M218,48 Q240,26 236,6 Q232,-6 222,1" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+
+  const hornMap = {none:H_NONE, tiny:H_TINY, small:H_SM, medium:H_MD, large:H_LG, highland:H_HI, longhorn:H_LH, watusi:H_WT};
+  s += hornMap[p.horns || 'small'] || H_SM;
+
+  s += '</svg>';
+  return s;
 }
 
-// =========== STATE ===========
+// =====================
+// COW DATA (50 breeds)
+// =====================
+const COWS = [
+  // ── ヨーロッパ 乳用・兼用 ─────────────────────────────
+  { id:'holstein', name:'ホルスタイン', en:'Holstein', country:'オランダ 🇳🇱',
+    p:{body:'#F8F8F8',acc:'#222',pat:'spots',patC:'#1a1a1a',horns:'small',ear:'normal',spc:'none',headPat:'spots'},
+    fact:'しろくろの まだらもようが トレードマーク！\nせかいで いちばん たくさんの ミルクをくれる うし。\n1にちに 30リットル いじょうも しぼれることがあるよ！' },
+
+  { id:'jersey', name:'ジャージー', en:'Jersey', country:'イギリス（ジャージー島） 🇬🇧',
+    p:{body:'#C8860A',acc:'#7B4F07',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'キャラメル色の かわいい うし。\nミルクの しぼうぶんが おおくて、\nこってりした クリームや バターが とれるよ！\nおめめが おおきくて くりくり。' },
+
+  { id:'braunvieh', name:'ブラウンスイス', en:'Brown Swiss', country:'スイス 🇨🇭',
+    p:{body:'#9A8070',acc:'#5A4030',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#D4B090',nos:'#806050'},
+    fact:'スイスの やまで うまれた グレーブラウンの うし。\nミルクも おにくも りょうほう とれる「兼用種」だよ。\nやまの きびしい かんきょうに とても つよい！' },
+
+  { id:'simmental', name:'シメンタール', en:'Simmental', country:'スイス 🇨🇭',
+    p:{body:'#E8D898',acc:'#8B6820',pat:'spots',patC:'#C07830',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'クリーム色に こげちゃ色の まだらが とくちょう。\nスイスで うまれた おおきくて がんじょうな うし。\nせかいで3ばん めに おおい うしの しゅるいだよ！' },
+
+  { id:'ayrshire', name:'エアシャー', en:'Ayrshire', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#F0EEE8',acc:'#888',pat:'spots',patC:'#C84020',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'しろい からだに あかい まだらが きれいな うし。\nスコットランドの エアシャーという ちいきで うまれたよ。\nミルクの バランスが よくて おいしいと ゆうめい！' },
+
+  { id:'guernsey', name:'ガーンジー', en:'Guernsey', country:'イギリス（ガーンジー島） 🇬🇧',
+    p:{body:'#D4A030',acc:'#8B6010',pat:'belly',patC:'#F0D070',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ゴールデンイエローの きれいな うし。\nミルクが ほんのり きいろっぽくて、\nカロテンという えいようが ゆたかに はいっているよ！' },
+
+  // ── ヨーロッパ 肉用 ──────────────────────────────────
+  { id:'angus', name:'アンガス', en:'Aberdeen Angus', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'まっくろで ツノのない うし！\n「ポールド」といって もとから ツノが はえないんだよ。\nやわらかくて おいしい おにくが とれることで ゆうめい。' },
+
+  { id:'hereford', name:'ヘレフォード', en:'Hereford', country:'イギリス 🇬🇧',
+    p:{body:'#C04020',acc:'#7B2A0A',pat:'solid',horns:'small',ear:'normal',spc:'none',headPat:'white',legLo:'white',muz:'#F4C2A1',nos:'#C04020'},
+    fact:'あかちゃ色の からだに しろい かお！\nとても おとなしい せいかくで あつさにも さむさにも つよい。\nせかいじゅうで そだてられているよ！' },
+
+  { id:'limousin', name:'リムジン', en:'Limousin', country:'フランス 🇫🇷',
+    p:{body:'#C87830',acc:'#7B4020',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランスの リムーザン地方で うまれた うしにくの うし。\nあかるい オレンジ色が とくちょう。\nおにくが やわらかくて、フランスりょうりで だいにんきだよ！' },
+
+  { id:'charolais', name:'シャロレー', en:'Charolais', country:'フランス 🇫🇷',
+    p:{body:'#F5F0DC',acc:'#A09060',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4D0A0',nos:'#C0A060'},
+    fact:'フランスの シャロール地方うまれの まっしろな うし！\nせかいで いちばん ゆうめいな にくよう種のひとつ。\nおおきくて がっしりした からだが とくちょうだよ。' },
+
+  { id:'belgianblue', name:'ベルジャンブルー', en:'Belgian Blue', country:'ベルギー 🇧🇪',
+    p:{body:'#90A8C0',acc:'#607080',pat:'solid',horns:'small',ear:'normal',spc:'muscle',muz:'#D0C0D8',nos:'#708090'},
+    fact:'ベルギーの うしで、きんにくが ものすごく はったした うし！\nからだが まるで スーパーマン みたいに もりもり。\nこれは ひとが かいりょうを かさねた けっかなんだよ。' },
+
+  { id:'highland', name:'ハイランドキャトル', en:'Highland Cattle', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#C8640A',acc:'#9B4E10',pat:'solid',horns:'highland',ear:'normal',spc:'longhair',muz:'#F4C2A1',nos:'#9B4E10'},
+    fact:'ふさふさの ながい かみの毛と おおきな ツノが とくちょう！\nスコットランドの さむくて きびしい やまで くらしているよ。\nながい まえがみが かぜや あめから めを まもっているんだ！' },
+
+  { id:'salers', name:'サレル', en:'Salers', country:'フランス 🇫🇷',
+    p:{body:'#8B2010',acc:'#5B0000',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#C09080',nos:'#8B4030'},
+    fact:'フランスの オーヴェルニュ火山地帯うまれの こく赤い うし。\nとても ふるいれきしを もつ しゅるいで、\nツノが おおきく かっこいい！' },
+
+  { id:'aubrac', name:'オーブラック', en:'Aubrac', country:'フランス 🇫🇷',
+    p:{body:'#C09060',acc:'#805030',pat:'solid',horns:'medium',horn:'#d4c060',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランスの オーブラック高原うまれ。\nはちみつ色の やさしい うし。\nフランスの でんとうてきな のうぎょうで だいじに そだてられているよ！' },
+
+  { id:'normande', name:'ノルマンド', en:'Normande', country:'フランス 🇫🇷',
+    p:{body:'#C09060',acc:'#705030',pat:'spots',patC:'#604020',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランスの ノルマンディーうまれ。ちゃ色と しろの まだらが とくちょう。\nバイキングが もちこんだ うしが そせんと いわれているよ！' },
+
+  { id:'gascon', name:'ガスコン', en:'Gasconne', country:'フランス 🇫🇷',
+    p:{body:'#D0C8C0',acc:'#908880',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#E0C8B8',nos:'#A08878'},
+    fact:'フランスの ガスコーニュ地方うまれの シルバーグレーの うし。\nフランスで もっとも ふるい にくよう種のひとつ。\nやまの きびしい ばしょでも じょうぶに くらせるよ。' },
+
+  { id:'tarentaise', name:'タレンテーズ', en:'Tarentaise', country:'フランス 🇫🇷',
+    p:{body:'#C8A050',acc:'#887020',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランス アルプスの たかい やまに すむ ゴールデンブラウンの うし。\nアルプスの きゅうしゃな のりめんで くさを たべながら そだつよ！' },
+
+  { id:'montbeliarde', name:'モンベリアルド', en:'Montbéliarde', country:'フランス 🇫🇷',
+    p:{body:'#F0E8E0',acc:'#888',pat:'spots',patC:'#C84030',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランスと スイスのさかいめで うまれた あかしろの まだらの うし。\nミルクで つくる コンテチーズに つかわれることで ゆうめいだよ！' },
+
+  { id:'gelbvieh', name:'ゲルブフィー', en:'Gelbvieh', country:'ドイツ 🇩🇪',
+    p:{body:'#D4A830',acc:'#9B7020',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ドイツ語で「黄色いうし」という いみ！\nドイツ バイエルン地方うまれの あたたかみのある イエロー色。\nミルクも おにくも りょうほう とれるよ。' },
+
+  { id:'fleckvieh', name:'フレックフィー', en:'Fleckvieh', country:'ドイツ/オーストリア 🇩🇪🇦🇹',
+    p:{body:'#F0E8D8',acc:'#888',pat:'spots',patC:'#B05030',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ドイツ語で「まだらうし」！\nヨーロッパで もっとも おおい にくようけい うしのひとつ。\nシメンタールの なかまで、てきおう力が とても つよいよ。' },
+
+  { id:'pinzgauer', name:'ピンツガウアー', en:'Pinzgauer', country:'オーストリア 🇦🇹',
+    p:{body:'#9B4E10',acc:'#6B2E00',pat:'belt',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'オーストリアの ピンツガウ地方うまれ。\nこい チョコレート色の からだに しろい たいのおびが まきついているよ！\nベルテッドギャロウェイに にているね。' },
+
+  // ── イギリス諸島 ────────────────────────────────────
+  { id:'shorthorn', name:'ショートホーン', en:'Shorthorn', country:'イギリス 🇬🇧',
+    p:{body:'#C08060',acc:'#7B5030',pat:'roan',patC:'white',horns:'tiny',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ちゃ色と しろが まじりあった「ローン」という もようが とくちょう。\nイギリスで さいしょに かいりょうされた うしのひとつで、\nせかいじゅうに ひろまったよ！' },
+
+  { id:'devon', name:'デボン', en:'Devon', country:'イギリス 🇬🇧',
+    p:{body:'#C04030',acc:'#8B2010',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'イギリス デボン州うまれの あかい うし。\n「ノース・デボン」とも よばれるよ。\nアメリカに わたった さいしょの ヨーロッパのうしの なかまといわれているんだ！' },
+
+  { id:'sussex', name:'サセックス', en:'Sussex', country:'イギリス 🇬🇧',
+    p:{body:'#9B3020',acc:'#6B1010',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'イギリス サセックス州うまれの こい 赤色の うし。\nイングランドでも もっとも ふるい うしの しゅるいのひとつ。\nむかしは のうこうや ひきうまとして かつやくしていたんだよ。' },
+
+  { id:'welshblack', name:'ウェルシュブラック', en:'Welsh Black', country:'ウェールズ 🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'ウェールズの くろい うし。\nかなり ふるい れきしを もっていて\nローマ帝国の きろくにも でてくるほど！\nウェールズの やまを のびのびと あるいているよ。' },
+
+  { id:'redpoll', name:'レッドポール', en:'Red Poll', country:'イギリス 🇬🇧',
+    p:{body:'#B83020',acc:'#801010',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'アカい ツノのない うし！\n「ポール」は ツノなしという いみ。\nミルクも おにくも とれる かいりょうされた うしで、\nとても おとなしい せいかくだよ。' },
+
+  { id:'dexter', name:'デクスター', en:'Dexter', country:'アイルランド 🇮🇪',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'tiny',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'アイルランドうまれの ちいさな うし！\nふつうの うしの はんぶんくらいの おおきさしかないよ。\n「ミニうし」とも よばれて、ちいさな のうじょうでも そだてやすい。' },
+
+  { id:'kerry', name:'ケリー', en:'Kerry', country:'アイルランド 🇮🇪',
+    p:{body:'#111',acc:'#000',pat:'solid',horns:'tiny',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'アイルランドの ケリー州うまれの こい くろの うし。\nアイルランドで いちばん ふるい うしの しゅるいのひとつ！\nほっそりした スタイルが とくちょうだよ。' },
+
+  { id:'galloway', name:'ギャロウェイ', en:'Galloway', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'スコットランドの ギャロウェイ地方うまれの まっくろな うし。\nアンガスと ちがって もこもこした ながい もうが ある。\nツノもない！さむい スコットランドで じょうぶに そだつよ。' },
+
+  { id:'beltedgalloway', name:'ベルテッドギャロウェイ', en:'Belted Galloway', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#1a1a1a',acc:'#000',pat:'belt',patC:'white',horns:'none',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'くろい からだの まんなかに しろい おびが まきついた うし！\n「オルカうし」や「パンダうし」とも よばれる。\nとても めだつ もようで せかいじゅうに ファンがいるよ！' },
+
+  { id:'hebridean', name:'ヘブリディアン', en:'Hebridean', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#111',acc:'#000',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'スコットランドの ヘブリディーズ諸島うまれの ちいさな くろい うし。\nとくちょうは ちいさくて ほっそりしていること！\nむかしの ヨーロッパの うしに ちかい すがたを しているよ。' },
+
+  // ── イタリア ─────────────────────────────────────
+  { id:'chianina', name:'キアニーナ', en:'Chianina', country:'イタリア 🇮🇹',
+    p:{body:'#F8F8F8',acc:'#909090',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4D8C0',nos:'#C0A080'},
+    fact:'イタリアうまれの まっしろな うし。\nせかいで いちばん おおきな うしの しゅるいのひとつで、\nタケモノのような ながい あし！ローマ帝国でも かつやくしたよ。' },
+
+  { id:'piedmontese', name:'ピエモンテーゼ', en:'Piedmontese', country:'イタリア 🇮🇹',
+    p:{body:'#E0DED8',acc:'#888',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4D0B0',nos:'#B09070'},
+    fact:'イタリアの ピエモンテ地方うまれの うすい グレーの うし。\nおにくに あぶらが すくなく、とても やわらかいので\nイタリアりょうりに かかせないよ！' },
+
+  { id:'maremmana', name:'マレンマーナ', en:'Maremmana', country:'イタリア 🇮🇹',
+    p:{body:'#E8E8E0',acc:'#888',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#F4D0B0',nos:'#B09070'},
+    fact:'イタリアの マレンマ地方うまれの しろっぽい うし。\nおおきくて りっぱな ツノが とくちょうで、\nむかしは のうこうの てつだいを していたよ！' },
+
+  { id:'romagnola', name:'ロマニョーラ', en:'Romagnola', country:'イタリア 🇮🇹',
+    p:{body:'#B0A898',acc:'#706860',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#D8C8B8',nos:'#A09080'},
+    fact:'イタリアの エミリア・ロマーニャ地方うまれの グレーの うし。\nりっぱな おおきな ツノが ついているのが みぶんの しょうちょう。\nイタリアで もっとも ふるい うしの しゅるいのひとつ！' },
+
+  { id:'podolica', name:'ポドリカ', en:'Podolica', country:'イタリア 🇮🇹',
+    p:{body:'#B0B8A8',acc:'#708068',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#D0C8B8',nos:'#908870'},
+    fact:'イタリアの みなみ うまれの グレーグリーンの うし。\nとても ふるい れきしをもつ しゅるいで、\nひとに たよらず のやまで いきのびる ちから をもっているよ。' },
+
+  // ── アジア・中東 ────────────────────────────────────
+  { id:'wagyu', name:'くろげわしゅ（和牛）', en:'Wagyu / Japanese Black', country:'にほん 🇯🇵',
+    p:{body:'#18181f',acc:'#111',pat:'solid',horns:'small',horn:'#c8a850',ear:'normal',spc:'none',muz:'#221212',nos:'#111'},
+    fact:'にほんが ほこる くろい うし！\nおにくに あぶらが サシのように はいっていて、\nせかいで いちばん おいしい うしにく といわれているよ。\n「まつさかぎゅう」「こうべぎゅう」が ゆうめい！' },
+
+  { id:'brahman', name:'ブラフマン', en:'Brahman / Zebu', country:'インド 🇮🇳',
+    p:{body:'#B0B8C0',acc:'#808890',pat:'solid',horns:'small',ear:'droopy',spc:'hump',muz:'#C8CADA',nos:'#808890'},
+    fact:'せなかに おおきな こぶがある うし！\nこのこぶに しぼうを たくわえて、たべものが すくないときの えいようにするよ。\nインドでは しんせいな いきものとして たいせつにされているんだ。' },
+
+  { id:'gir', name:'ギル', en:'Gir', country:'インド 🇮🇳',
+    p:{body:'#C09060',acc:'#805030',pat:'spots',patC:'#604020',horns:'medium',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'インドの グジャラート州うまれの まだらの うし！\nとても おおきな たれた ちちが とくちょうで、\nおいしい ミルクが たくさん とれるよ。インドの にんきの うしだ！' },
+
+  { id:'sahiwal', name:'サヒワール', en:'Sahiwal', country:'パキスタン 🇵🇰',
+    p:{body:'#A85030',acc:'#703010',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'パキスタンうまれの あかちゃいろの うし。\nアジアで いちばん ミルクが とれる ゼブー種！\nあつさや むしに とても つよいので、あつい くにぐにで かわれているよ。' },
+
+  { id:'bali', name:'バリうし', en:'Bali cattle', country:'インドネシア（バリ島） 🇮🇩',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'medium',ear:'normal',spc:'none',legLo:'white',muz:'#2a1a0a',nos:'#111'},
+    fact:'バリ島うまれの くろい うし！\nあしの したが しろくて、まるで しろい くつを はいているみたい。\nバンテン（野牛）を かいならした うしで、バリ島の むらでたいせつに そだてられているよ。' },
+
+  // ── アフリカ ────────────────────────────────────────
+  { id:'ankole', name:'アンコーレワトゥシ', en:'Ankole-Watusi', country:'ウガンダ/ルワンダ 🌍',
+    p:{body:'#C07030',acc:'#7B4010',pat:'solid',horns:'watusi',horn:'#e0d080',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'アフリカの うしで、ツノが ものすごく おおきい！\nりょうはしを あわせると 2メートルを こえることも。\nこのツノは からだを ひやす ラジエーターの やくわりも しているんだよ！' },
+
+  { id:'ndama', name:'ンダマ', en:'N\'Dama', country:'西アフリカ 🌍',
+    p:{body:'#C8A860',acc:'#8B7030',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'にしアフリカうまれの こがね色の ちいさな うし。\n「トリパノソーマ症」という むしの びょうきに たいして てんねんの めんえきを もっているよ！\nアフリカの たいせつな うしだ。' },
+
+  { id:'afrikaner', name:'アフリカンダー', en:'Afrikaner', country:'南アフリカ 🇿🇦',
+    p:{body:'#C04020',acc:'#7B2010',pat:'solid',horns:'large',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'みなみアフリカの あかい ゼブー種！\nみなみアフリカで もっとも おおく そだてられている うし。\nあつさと かんそうに とても つよく、アフリカの さばんなで げんきに くらしているよ。' },
+
+  // ── アメリカ・オセアニア ───────────────────────────
+  { id:'longhorn', name:'テキサスロングホーン', en:'Texas Longhorn', country:'アメリカ 🇺🇸',
+    p:{body:'#C0862A',acc:'#7B4A10',pat:'belly',patC:'#E0C060',horns:'longhorn',horn:'#d4c050',ear:'normal',spc:'none',headPat:'white',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'なんといっても ながーい ツノが すごい！\nりょうはしで 2メートル いじょうの ツノをもつ こも！\nアメリカの カウボーイと いっしょに くらしてきた ゆうめいな うしだよ。' },
+
+  { id:'santagertrudis', name:'サンタガートルーディス', en:'Santa Gertrudis', country:'アメリカ 🇺🇸',
+    p:{body:'#A02820',acc:'#701010',pat:'solid',horns:'small',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'アメリカで さいしょに つくられた にくよう種！\nショートホーンと ブラフマンを かけあわせて うまれた。\nあつい テキサスの きこうに ぴったりの つよい うしだよ。' },
+
+  { id:'brangus', name:'ブランガス', en:'Brangus', country:'アメリカ 🇺🇸',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'none',ear:'droopy',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'アンガスと ブラフマンを かけあわせた うし！\nアンガスの おいしいおにくと ブラフマンの あつさに つよい ところを あわせもつよ。\nツノもなく ずんぐりした たいけいが とくちょう。' },
+
+  { id:'murraygrey', name:'マレーグレー', en:'Murray Grey', country:'オーストラリア 🇦🇺',
+    p:{body:'#A0A098',acc:'#606058',pat:'solid',horns:'tiny',ear:'normal',spc:'none',muz:'#D4C8B8',nos:'#908878'},
+    fact:'オーストラリアで うまれた グレーの うし。\nショートホーンと アンガスを かけあわせて うまれた！\nおだやかな せいかくで、オーストラリアの だいちで げんきに そだつよ。' },
+
+  { id:'droughtmaster', name:'ドラウトマスター', en:'Droughtmaster', country:'オーストラリア 🇦🇺',
+    p:{body:'#C05030',acc:'#802010',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'「ひでりの たつじん」という いみの うし！\nオーストラリアの あつくて かんそうした きこうに ぴったりの うし。\nブラフマンと ショートホーンから うまれた けっこん うしだよ。' },
+];
+
+// =====================
+// GAME STATE
+// =====================
 const state = {
-  collected: new Set(JSON.parse(localStorage.getItem('ushiColl') || '[]')),
+  collected: new Set(JSON.parse(localStorage.getItem('ushiColl50') || '[]')),
   score: 0,
   qIndex: 0,
-  order: [],
+  roundOrder: [],
   correctId: null,
   revealed: false,
 };
-const save = () => localStorage.setItem('ushiColl', JSON.stringify([...state.collected]));
+const save = () => localStorage.setItem('ushiColl50', JSON.stringify([...state.collected]));
 
-// =========== CONFETTI ===========
+// =====================
+// CONFETTI
+// =====================
 function confetti() {
   const el = document.getElementById('confetti');
   const cols = ['#FFD700','#FF6B6B','#4ECDC4','#45B7D1','#96CEB4','#DDA0DD','#FFB347'];
@@ -611,17 +511,18 @@ function confetti() {
   }
 }
 
-// =========== SCREENS ===========
+// =====================
+// SCREENS
+// =====================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  const nav = document.getElementById('bottomNav');
-  nav.classList.toggle('show', id !== 'scTitle');
+  document.getElementById('bottomNav').classList.toggle('show', id !== 'scTitle');
 }
 
 function showTitle() {
   document.getElementById('titleCount').textContent = state.collected.size;
-  document.getElementById('titleCowSvg').innerHTML = cowSVG('holstein', 220, 165);
+  document.getElementById('titleCowSvg').innerHTML = genCow(COWS[0].p, 220, 165);
   showScreen('scTitle');
 }
 
@@ -633,9 +534,9 @@ function showCollection() {
     const locked = !state.collected.has(cow.id);
     const card = document.createElement('div');
     card.className = 'cow-card' + (locked ? ' locked' : '');
-    card.innerHTML = cowSVG(cow.id, 120, 90) +
+    card.innerHTML = genCow(cow.p, 90, 68) +
       `<div class="card-name">${locked ? '???' : cow.name}</div>
-       <div class="card-sub">${locked ? '🔒 まだみつけていない' : cow.country}</div>`;
+       <div class="card-sub">${locked ? '🔒' : cow.country}</div>`;
     if (!locked) card.onclick = () => openModal(cow.id);
     grid.appendChild(card);
   });
@@ -644,7 +545,7 @@ function showCollection() {
 
 function openModal(id) {
   const cow = COWS.find(c => c.id === id);
-  document.getElementById('modalSvg').innerHTML = cowSVG(id, 180, 135);
+  document.getElementById('modalSvg').innerHTML = genCow(cow.p, 180, 135);
   document.getElementById('modalName').textContent = cow.name;
   document.getElementById('modalEn').textContent = cow.en;
   document.getElementById('modalCountry').textContent = cow.country;
@@ -653,22 +554,26 @@ function openModal(id) {
 }
 function closeModal() { document.getElementById('cowModal').classList.remove('active'); }
 
-// =========== QUIZ ===========
+// =====================
+// QUIZ (10 questions/round)
+// =====================
+const ROUND_SIZE = 10;
+
 function startQuiz() {
   state.score = 0;
   state.qIndex = 0;
-  state.order = [...COWS].sort(() => Math.random() - 0.5);
+  state.roundOrder = [...COWS].sort(() => Math.random() - 0.5).slice(0, ROUND_SIZE);
   renderQ();
   showScreen('scQuiz');
 }
 
 function renderQ() {
-  const cow = state.order[state.qIndex];
+  const cow = state.roundOrder[state.qIndex];
   state.correctId = cow.id;
   state.revealed = false;
   document.getElementById('scoreDisp').textContent = state.score;
   document.getElementById('qNum').textContent = state.qIndex + 1;
-  document.getElementById('quizCow').innerHTML = cowSVG(cow.id, 240, 180);
+  document.getElementById('quizCow').innerHTML = genCow(cow.p, 240, 180);
 
   const wrong = COWS.filter(c => c.id !== cow.id).sort(() => Math.random() - 0.5).slice(0, 3);
   const opts = [cow, ...wrong].sort(() => Math.random() - 0.5);
@@ -686,7 +591,7 @@ function renderQ() {
 function answer(selectedId, btn) {
   if (state.revealed) return;
   state.revealed = true;
-  const correct = selectedId === state.correctId;
+  const ok = selectedId === state.correctId;
   const cow = COWS.find(c => c.id === state.correctId);
   const isNew = !state.collected.has(state.correctId);
 
@@ -694,29 +599,29 @@ function answer(selectedId, btn) {
     b.disabled = true;
     if (b.textContent === cow.name) b.classList.add('ok');
   });
-  if (!correct) btn.classList.add('ng');
-  if (correct) {
+  if (!ok) btn.classList.add('ng');
+  if (ok) {
     state.score += 10;
     if (isNew) state.score += 5;
     state.collected.add(state.correctId);
     save();
   }
-  setTimeout(() => showResult(correct, cow, isNew && correct), 550);
+  setTimeout(() => showResult(ok, cow, isNew && ok), 550);
 }
 
 function showResult(ok, cow, isNew) {
   const card = document.getElementById('resultCard');
   card.className = 'result-card ' + (ok ? 'res-ok' : 'res-ng');
   document.getElementById('resEmoji').textContent = ok ? '⭐' : '💦';
-  document.getElementById('resTitle').textContent = ok ? 'せいかい！！' : 'おしい！ もう一度！';
-  document.getElementById('resCowSvg').innerHTML = cowSVG(cow.id, 160, 120);
+  document.getElementById('resTitle').textContent = ok ? 'せいかい！！' : 'おしい！もう一度！';
+  document.getElementById('resCowSvg').innerHTML = genCow(cow.p, 150, 112);
   document.getElementById('resCowName').textContent = cow.name;
   document.getElementById('resCountry').textContent = cow.country;
   document.getElementById('resFact').textContent = cow.fact;
   document.getElementById('resBadge').innerHTML = isNew
     ? '<span class="new-badge">✨ ずかんに ついか！</span><br><br>' : '';
-  const last = state.qIndex >= COWS.length - 1;
-  document.getElementById('resNextBtn').textContent = last ? '🏆 けっかを みる！' : 'つぎへ ▶';
+  const last = state.qIndex >= ROUND_SIZE - 1;
+  document.getElementById('resNextBtn').textContent = last ? '🏆 けっかをみる！' : 'つぎへ ▶';
   document.getElementById('resultOverlay').classList.add('active');
   if (ok) confetti();
 }
@@ -724,35 +629,40 @@ function showResult(ok, cow, isNew) {
 function nextQ() {
   document.getElementById('resultOverlay').classList.remove('active');
   state.qIndex++;
-  if (state.qIndex >= COWS.length) {
-    showFinal();
-  } else {
-    renderQ();
-  }
+  if (state.qIndex >= ROUND_SIZE) showFinal();
+  else renderQ();
 }
 
 function showFinal() {
   const n = state.collected.size;
-  const msg = n >= 8 ? '🌟 コンプリート！！すごい！！' :
-              n >= 6 ? '🌟 すごいね！！' :
-              n >= 4 ? '⭐ いいね！' : '🐄 もっとあつめよう！';
+  const msg = n >= 50 ? '🌟🌟 コンプリート！！！' :
+              n >= 40 ? '🌟 すごい！あとすこし！' :
+              n >= 25 ? '⭐ はんぶん いじょう あつめた！' :
+              n >= 10 ? '🐄 いいね！もっとあつめよう！' : '🐄 まだまだ いっぱい いるよ！';
   document.getElementById('scQuiz').innerHTML = `
     <div style="text-align:center;padding:24px 10px;">
-      <div style="font-size:3em;margin-bottom:12px;">🏆</div>
-      <div style="font-size:2em;font-weight:bold;color:#5D3A1A;text-shadow:2px 2px 0 #FFD700;margin-bottom:12px;">クイズ おわり！</div>
-      <div style="background:white;border-radius:18px;padding:18px;margin:12px 0;font-size:1.4em;color:#5D3A1A;">
+      <div style="font-size:3em;margin-bottom:10px;">🏆</div>
+      <div style="font-size:2em;font-weight:bold;color:#5D3A1A;text-shadow:2px 2px 0 #FFD700;margin-bottom:10px;">クイズ おわり！</div>
+      <div style="background:white;border-radius:18px;padding:16px;margin:10px 0;font-size:1.3em;color:#5D3A1A;">
         スコア: <strong>${state.score}</strong> てん
       </div>
-      <div style="font-size:1.2em;color:#5D3A1A;margin:12px 0;">ずかん: ${n} / ${COWS.length} ひき！</div>
-      <div style="font-size:1.8em;margin:14px 0;">${msg}</div>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+      <div style="font-size:1.1em;color:#5D3A1A;margin:10px 0;">
+        ずかん: ${n} / 50 ひき！
+      </div>
+      <div style="background:rgba(255,255,255,0.7);border-radius:14px;padding:10px;margin:10px 0;font-size:0.95em;color:#5D3A1A;">
+        のこり <strong>${50-n}</strong>ひき！ また あそんで あつめよう！
+      </div>
+      <div style="font-size:1.7em;margin:14px 0;">${msg}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
         <button class="btn btn-y" onclick="startQuiz()">▶ もういちど！</button>
         <button class="btn btn-g" onclick="showCollection()">📖 ずかんをみる</button>
       </div>
     </div>`;
 }
 
-// =========== INIT ===========
+// =====================
+// INIT
+// =====================
 showTitle();
 </script>
 </body>
