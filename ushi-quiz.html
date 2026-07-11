@@ -93,9 +93,9 @@
   <div class="screen active" id="scTitle">
     <div class="title-wrap">
       <div class="title-logo">🌍 せかいの うし<br>クイズ 🐄</div>
-      <div class="title-sub">50しゅるいの うしが いるよ！あつめよう！</div>
+      <div class="title-sub"><span id="titleTotalSub"></span>しゅるいの うしが いるよ！あつめよう！</div>
       <div class="title-cow" id="titleCowSvg"></div>
-      <div class="coll-badge">📚 ずかん: <span id="titleCount">0</span> / 50 ひき</div>
+      <div class="coll-badge">📚 ずかん: <span id="titleCount">0</span> / <span id="titleTotal"></span> ひき</div>
       <br>
       <button class="btn btn-y" onclick="startQuiz()">▶ はじめる！</button>
       &nbsp;
@@ -117,7 +117,7 @@
   <div class="screen" id="scColl">
     <div class="coll-header">
       <div class="coll-title">📖 うしの ずかん</div>
-      <div class="coll-count"><span id="collCount">0</span> / 50 ひき あつめた！</div>
+      <div class="coll-count"><span id="collCount">0</span> / <span id="collTotal"></span> ひき あつめた！</div>
     </div>
     <div class="coll-grid" id="collGrid"></div>
   </div>
@@ -481,6 +481,230 @@ const COWS = [
   { id:'droughtmaster', name:'ドラウトマスター', en:'Droughtmaster', country:'オーストラリア 🇦🇺',
     p:{body:'#C05030',acc:'#802010',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
     fact:'「ひでりの たつじん」という いみの うし！\nオーストラリアの あつくて かんそうした きこうに ぴったりの うし。\nブラフマンと ショートホーンから うまれた けっこん うしだよ。' },
+
+  // ── にほんの わぎゅう ────────────────────────────────
+  { id:'akage', name:'あかげわしゅ（褐毛和種）', en:'Japanese Brown', country:'にほん（熊本・高知） 🇯🇵',
+    p:{body:'#B87030',acc:'#805020',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'「あかうし」とよばれる にほんの わぎゅう！\n熊本や 高知で そだてられているよ。\nあかるい ちゃいろで、あかみの おおい ヘルシーな おにくが とれるんだ。' },
+
+  { id:'tankaku', name:'にほんたんかくしゅ', en:'Japanese Shorthorn', country:'にほん（東北地方） 🇯🇵',
+    p:{body:'#A83820',acc:'#701808',pat:'solid',horns:'tiny',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'東北地方の わぎゅうで、こい あかちゃ色。\nなつは やまに はなして そだてる「夏山冬里」という\nでんとうてきな そだてかたを しているよ！' },
+
+  { id:'mukaku', name:'むかくわしゅ', en:'Japanese Polled', country:'にほん（山口） 🇯🇵',
+    p:{body:'#1a1a1a',acc:'#000',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'山口県だけで そだてられている ツノのない わぎゅう！\n4しゅるいある わぎゅうの なかで いちばん かず がすくなくて、\nとても きちょうな うしなんだよ。' },
+
+  { id:'mishima', name:'みしまうし', en:'Mishima Cattle', country:'にほん（山口・見島） 🇯🇵',
+    p:{body:'#111',acc:'#000',pat:'solid',horns:'small',horn:'#c8a850',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'山口県の 見島に すむ てんねんきねんぶつの うし！\nがいこくの うしと まざっていない、\nむかしの にほんの うしの すがたを のこす たからものだよ。' },
+
+  // ── アジア ──────────────────────────────────────────
+  { id:'hanwoo', name:'ハヌ（韓牛）', en:'Hanwoo', country:'かんこく 🇰🇷',
+    p:{body:'#C08040',acc:'#805020',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'かんこくの でんとうてきな うし！\nきれいな こがね色の からだが とくちょう。\nかんこくでは とても たいせつにされていて、\nおくりものにも つかわれる こうきゅうな おにくだよ。' },
+
+  { id:'madura', name:'マドゥラ', en:'Madura', country:'インドネシア 🇮🇩',
+    p:{body:'#A06840',acc:'#684020',pat:'solid',horns:'medium',ear:'normal',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'インドネシアの マドゥラ島の うし。\nこの島では「カラパンサピ」という うしの きょうそうが だいにんき！\nうしが はしる はやさは じそく50キロを こえることも！' },
+
+  { id:'kankrej', name:'カンクレージ', en:'Kankrej', country:'インド 🇮🇳',
+    p:{body:'#B8B8C0',acc:'#787888',pat:'solid',horns:'large',ear:'droopy',spc:'hump',muz:'#C8CADA',nos:'#808890'},
+    fact:'インドの シルバーグレーの ゼブー種。\nりっぱな みかづき形の ツノが とくちょう！\nちからもちで、にもつはこびでも かつやくしてきたよ。' },
+
+  { id:'ongole', name:'オンゴール', en:'Ongole', country:'インド 🇮🇳',
+    p:{body:'#E8E8E8',acc:'#999',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#D8C8C8',nos:'#908080'},
+    fact:'インドの しろい おおきな ゼブー種！\nがっしりした からだで びょうきに つよい。\nブラフマンの そせんに なった うしとしても ゆうめいだよ。' },
+
+  { id:'redsindhi', name:'レッドシンディ', en:'Red Sindhi', country:'パキスタン 🇵🇰',
+    p:{body:'#A03828',acc:'#681808',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'パキスタンうまれの こい あかい ゼブー種。\nあついところでも たくさん ミルクをくれるので、\nせかいじゅうの あつい くにに ひろまったよ！' },
+
+  { id:'tharparkar', name:'タールパーカル', en:'Tharparkar', country:'インド 🇮🇳',
+    p:{body:'#D8D8D0',acc:'#909088',pat:'solid',horns:'medium',ear:'droopy',spc:'hump',muz:'#D8C8B8',nos:'#908878'},
+    fact:'インドの タール砂漠で くらす しろっぽい うし。\nさばくの きびしい かんきょうでも ミルクをくれる\nとても たくましい うしだよ！' },
+
+  { id:'hallikar', name:'ハリカル', en:'Hallikar', country:'インド 🇮🇳',
+    p:{body:'#A8A8B0',acc:'#686878',pat:'solid',horns:'large',ear:'normal',spc:'hump',muz:'#C8CADA',nos:'#808890'},
+    fact:'インドみなみぶの うし。まっすぐ うえに のびる\nながい ツノが かっこいい！\nうしぐるまを ひく ちからもちとして ゆうめいだよ。' },
+
+  // ── アフリカ ────────────────────────────────────────
+  { id:'boran', name:'ボラン', en:'Boran', country:'ケニア/エチオピア 🌍',
+    p:{body:'#E0E0E0',acc:'#999',pat:'solid',horns:'tiny',ear:'droopy',spc:'hump',muz:'#D8C8C8',nos:'#908080'},
+    fact:'ひがしアフリカの しろい ゼブー種。\nライオンなどの もうじゅうから みを まもるため、\nむれで こうどうする ちえを もっているんだよ！' },
+
+  { id:'nguni', name:'ングニ', en:'Nguni', country:'南アフリカ 🇿🇦',
+    p:{body:'#F0EEE8',acc:'#888',pat:'spots',patC:'#7B4020',horns:'medium',ear:'normal',spc:'hump',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'みなみアフリカの ズールーの ひとたちの うし。\nひとつとして おなじ もようが ない といわれるほど\nまだらもようが いろいろ！もようには ひとつひとつ なまえが あるんだよ。' },
+
+  { id:'tuli', name:'トゥリ', en:'Tuli', country:'ジンバブエ 🇿🇼',
+    p:{body:'#C89040',acc:'#886020',pat:'solid',horns:'small',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ジンバブエうまれの こがね色の うし。\nアフリカの あつさに つよく せいかくも おだやか。\nオーストラリアや アメリカにも ひろまっているよ！' },
+
+  { id:'whitefulani', name:'ホワイトフラニ', en:'White Fulani', country:'ナイジェリア 🇳🇬',
+    p:{body:'#F5F5F0',acc:'#999',pat:'solid',horns:'large',ear:'droopy',spc:'hump',muz:'#D8C8C8',nos:'#908080'},
+    fact:'にしアフリカの フラニぞくの しろい うし。\nりっぱな ツノと せなかの こぶが とくちょう。\nフラニぞくと いっしょに くさを もとめて たびを するんだよ。' },
+
+  { id:'kuri', name:'クリ', en:'Kuri', country:'チャド湖周辺 🌍',
+    p:{body:'#F0F0E8',acc:'#999',pat:'solid',horns:'large',horn:'#e8e0c0',ear:'normal',spc:'none',muz:'#D8C8C8',nos:'#908080'},
+    fact:'チャド湖の まわりに すむ めずらしい うし！\nツノの なかが スポンジみたいに なっていて、\nうきわの かわりに なるので およぎが とくい なんだよ！！' },
+
+  { id:'bonsmara', name:'ボンスマラ', en:'Bonsmara', country:'南アフリカ 🇿🇦',
+    p:{body:'#A84020',acc:'#702008',pat:'solid',horns:'none',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'みなみアフリカで かがくの ちからで つくられた うし！\nボンスマ博士の なまえが ついているよ。\nアフリカの あつさに つよくて おにくも おいしい。' },
+
+  // ── フランス ────────────────────────────────────────
+  { id:'blonde', name:'ブロンドダキテーヌ', en:'Blonde d\'Aquitaine', country:'フランス 🇫🇷',
+    p:{body:'#E0C080',acc:'#A08040',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4D8B0',nos:'#C0A070'},
+    fact:'フランスの きんぱつ（ブロンド）の うし！\nフランスで 3ばんめに おおい にくよう種。\nおおきくて ほっそりした びじんさんだよ。' },
+
+  { id:'bazadaise', name:'バザデーズ', en:'Bazadaise', country:'フランス 🇫🇷',
+    p:{body:'#909098',acc:'#585860',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#C0B8C0',nos:'#787080'},
+    fact:'フランス バザスの まちの グレーの うし。\nまいとし 2がつには「ふとった うしの まつり」で\nかざりを つけた うしが まちを パレードするよ！' },
+
+  { id:'parthenaise', name:'パルトネーズ', en:'Parthenaise', country:'フランス 🇫🇷',
+    p:{body:'#C09858',acc:'#806030',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'フランスの ふるい うしで、こむぎ色の からだに\nめの まわりと はなが くろいのが とくちょう！\nまるで アイラインを ひいてるみたいだね。' },
+
+  { id:'maineanjou', name:'メーヌアンジュー', en:'Maine-Anjou', country:'フランス 🇫🇷',
+    p:{body:'#A03020',acc:'#681008',pat:'spots',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランス北西部の あかと しろの おおきな うし。\nフランスの にくよう種の なかでも とくに おおきくて、\nおとなの オスは 1トンを こえるよ！' },
+
+  { id:'abondance', name:'アボンダンス', en:'Abondance', country:'フランス 🇫🇷',
+    p:{body:'#984830',acc:'#602810',pat:'solid',horns:'small',ear:'normal',spc:'none',headPat:'white',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フランスアルプスの うし。あかちゃ色の からだに\nしろい かお、めの まわりだけ ちゃ色の「メガネ」もよう！\nこのメガネが つよい ひざしから めを まもるんだよ。' },
+
+  { id:'vosgienne', name:'ヴォージェンヌ', en:'Vosgienne', country:'フランス 🇫🇷',
+    p:{body:'#1a1a1a',acc:'#000',pat:'belt',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'フランスの ヴォージュ山地の うし。\nくろい からだの せなかに しろい せんが はしっているよ。\nマンステールチーズを つくる ミルクを くれるんだ！' },
+
+  { id:'bretonne', name:'ブルトンヌピーノワール', en:'Bretonne Pie Noir', country:'フランス 🇫🇷',
+    p:{body:'#1a1a1a',acc:'#000',pat:'belly',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'フランスで いちばん ちいさい うし！\nブルターニュ地方の しろくろの うしで、\nちいさいのに ミルクを しっかり くれる がんばりやさん。' },
+
+  { id:'camargue', name:'カマルグ', en:'Camargue', country:'フランス 🇫🇷',
+    p:{body:'#111',acc:'#000',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'フランスみなみの カマルグ湿原に すむ くろい うし。\nしろい うまと いっしょに はんやせいで くらしているよ。\nうえむきの りっぱな ツノが とくちょう！' },
+
+  // ── スイス・ドイツ・中欧 ────────────────────────────
+  { id:'herens', name:'エランス', en:'Hérens', country:'スイス 🇨🇭',
+    p:{body:'#3a2018',acc:'#1a0800',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'スイスの たたかう うし！メスどうしが ツノを つきあわせて\nつよさを きそう「うしの じょおうサマ けってい せん」が ゆうめい。\nけがを しない ように ちゃんと ルールが あるんだよ。' },
+
+  { id:'hinterwald', name:'ヒンターヴァルト', en:'Hinterwald', country:'ドイツ 🇩🇪',
+    p:{body:'#C86840',acc:'#884020',pat:'spots',patC:'white',horns:'small',ear:'normal',spc:'none',headPat:'white',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ドイツの くろい森（シュヴァルツヴァルト）の ちいさな うし。\nドイツで いちばん ちいさい うしで、\nきゅうな さかみちも すいすい のぼれるよ！' },
+
+  { id:'angler', name:'アングラー', en:'Angler', country:'ドイツ 🇩🇪',
+    p:{body:'#902818',acc:'#580800',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ドイツきたぶの こい あかい うし。\nたんぱくしつの おおい ミルクを くれるので\nチーズや バターづくりに ぴったりなんだよ！' },
+
+  { id:'hungariangrey', name:'ハンガリアングレー', en:'Hungarian Grey', country:'ハンガリー 🇭🇺',
+    p:{body:'#C8C8C0',acc:'#888880',pat:'solid',horns:'large',horn:'#e0d8b0',ear:'normal',spc:'none',muz:'#D8C8B8',nos:'#908878'},
+    fact:'ハンガリーの だいそうげん「プスタ」の シルバーの うし。\nうえに ながく のびる りっぱな ツノが じまん！\nハンガリーの くにの たからに なっているよ。' },
+
+  // ── イタリア・スペイン・ポルトガル ──────────────────
+  { id:'marchigiana', name:'マルキジャーナ', en:'Marchigiana', country:'イタリア 🇮🇹',
+    p:{body:'#F0F0EC',acc:'#999',pat:'solid',horns:'tiny',ear:'normal',spc:'muscle',muz:'#D8C8C8',nos:'#908080'},
+    fact:'イタリア マルケ地方の しろい きんにくもりもりの うし。\nキアニーナの しんせきで、\nイタリアの おいしい ステーキに なるよ！' },
+
+  { id:'lidia', name:'リディア（とうぎゅう）', en:'Lidia', country:'スペイン 🇪🇸',
+    p:{body:'#111',acc:'#000',pat:'solid',horns:'large',ear:'normal',spc:'muscle',muz:'#2a1a0a',nos:'#111'},
+    fact:'スペインの とうぎゅうに つかわれる くろい うし。\nゆうかんで ちからづよい けっとうを もっているよ。\nスペインの だいそうげんで のびのび そだてられるんだ。' },
+
+  { id:'rubiagallega', name:'ルビアガレガ', en:'Rubia Gallega', country:'スペイン 🇪🇸',
+    p:{body:'#D8A850',acc:'#987020',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#F4D8B0',nos:'#C0A070'},
+    fact:'スペイン ガリシア地方の きんいろの うし。\nながいきする うしとして ゆうめいで、\nそのおにくは「せかいいち おいしい」と いうひとも いるよ！' },
+
+  { id:'retinta', name:'レティンタ', en:'Retinta', country:'スペイン 🇪🇸',
+    p:{body:'#883018',acc:'#500800',pat:'solid',horns:'large',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'スペインみなみぶの こい あかちゃ色の うし。\n「レティンタ」は「こく そめられた」という いみ。\nあつくて かんそうした だいちで たくましく くらすよ。' },
+
+  { id:'alentejana', name:'アレンテジャーナ', en:'Alentejana', country:'ポルトガル 🇵🇹',
+    p:{body:'#C07828',acc:'#805010',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ポルトガル アレンテージョ地方の あかい うし。\nコルクの きの したで のんびり くさを たべて そだつよ。\nポルトガルの でんとうてきな たからものだ！' },
+
+  { id:'mirandesa', name:'ミランデーザ', en:'Mirandesa', country:'ポルトガル 🇵🇹',
+    p:{body:'#4a3020',acc:'#281808',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#D8B8A0',nos:'#806050'},
+    fact:'ポルトガルきたぶの こげちゃ色の うし。\nしたに さがってから うえに まがる\nかわった ツノの かたちが とくちょうだよ！' },
+
+  // ── イギリス・北欧 ──────────────────────────────────
+  { id:'lincolnred', name:'リンカーンレッド', en:'Lincoln Red', country:'イギリス 🇬🇧',
+    p:{body:'#A02818',acc:'#680800',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'イギリス リンカンシャーの こい あかい うし。\nバイキングが つれてきた うしの しそんと いわれているよ。\nさむい きこうに とても つよい！' },
+
+  { id:'whitepark', name:'ホワイトパーク', en:'White Park', country:'イギリス 🇬🇧',
+    p:{body:'#F8F8F5',acc:'#999',pat:'solid',horns:'large',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'2000ねん いじょうの れきしを もつ イギリスの しろい うし！\nみみと はなと めの まわりだけ くろいよ。\nむかしばなしにも でてくる でんせつの うしなんだ。' },
+
+  { id:'britishwhite', name:'ブリティッシュホワイト', en:'British White', country:'イギリス 🇬🇧',
+    p:{body:'#F5F5F0',acc:'#999',pat:'solid',horns:'none',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'ホワイトパークに にているけど ツノがない しろい うし。\nみみと はなさきが くろくて おしゃれ！\nおとなしくて そだてやすい せいかくだよ。' },
+
+  { id:'englishlonghorn', name:'イングリッシュロングホーン', en:'English Longhorn', country:'イギリス 🇬🇧',
+    p:{body:'#985838',acc:'#603018',pat:'roan',patC:'white',horns:'highland',horn:'#d8c890',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'テキサスロングホーンとは べつの イギリスの うし！\nツノは よこじゃなくて したまえに カーブするよ。\nせかいで さいしょに けいかくてきに かいりょうされた うしなんだ。' },
+
+  { id:'gloucester', name:'グロスター', en:'Gloucester', country:'イギリス 🇬🇧',
+    p:{body:'#4a2818',acc:'#280800',pat:'solid',horns:'medium',ear:'normal',spc:'none',muz:'#D8B8A0',nos:'#806050'},
+    fact:'イギリスの こげちゃ色の うし。せなかから しっぽに\nかけて しろい せんが はしっているよ。\nダブルグロスターという ゆうめいな チーズの ミルクを くれるんだ！' },
+
+  { id:'southdevon', name:'サウスデボン', en:'South Devon', country:'イギリス 🇬🇧',
+    p:{body:'#D09850',acc:'#906020',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#F4D8B0',nos:'#C0A070'},
+    fact:'イギリスで いちばん おおきい うし！\nあかるい こむぎ色で「ジェントルジャイアント\n（やさしい きょじん）」と よばれているよ。' },
+
+  { id:'luing', name:'ルーイング', en:'Luing', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#B05828',acc:'#703008',pat:'solid',horns:'small',ear:'normal',spc:'longhair',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'スコットランドの ルーイング島で うまれた うし。\nハイランドキャトルと ショートホーンの ハーフだよ！\nさむさに つよくて もこもこの けが かわいい。' },
+
+  { id:'shetlandcow', name:'シェットランド', en:'Shetland Cattle', country:'スコットランド 🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+    p:{body:'#1a1a1a',acc:'#000',pat:'spots',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'シェットランド諸島の ちいさな しろくろの うし。\nかざりけのない しまの くらしに ぴったりの\nたくましくて けんこうな うしだよ！' },
+
+  { id:'norwegianred', name:'ノルウェージャンレッド', en:'Norwegian Red', country:'ノルウェー 🇳🇴',
+    p:{body:'#B04030',acc:'#782010',pat:'belly',patC:'white',horns:'tiny',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'ノルウェーの あかしろの うし。\nけんこうで ながいきする ように だいじに かいりょうされて、\nいまでは せかいじゅうで にんきものだよ！' },
+
+  { id:'icelandic', name:'アイスランディック', en:'Icelandic Cattle', country:'アイスランド 🇮🇸',
+    p:{body:'#C87838',acc:'#885018',pat:'spots',patC:'white',horns:'none',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'バイキングが 1000ねん まえに アイスランドに つれてきた うしの しそん！\nいろも もようも カラフルで ひとつひとつ ちがうよ。\nかざんの しまで たくましく くらしているんだ。' },
+
+  { id:'fjall', name:'フィエル', en:'Fjäll Cattle', country:'スウェーデン 🇸🇪',
+    p:{body:'#F5F5F0',acc:'#999',pat:'spots',patC:'#909090',horns:'none',ear:'normal',spc:'none',muz:'#D8C8C8',nos:'#908080'},
+    fact:'スウェーデンの やまの しろい うし。\n「フィエル」は「やま」という いみだよ。\nきたぐにの さむさに つよく、ゆきの なかでも へっちゃら！' },
+
+  // ── オランダ・カナダ・アメリカ ──────────────────────
+  { id:'lakenvelder', name:'ラーケンフェルダー', en:'Lakenvelder / Dutch Belted', country:'オランダ 🇳🇱',
+    p:{body:'#1a1a1a',acc:'#000',pat:'belt',patC:'white',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'オランダの「シーツを まいた」といういみの うし！\nくろい からだに まっしろな おびが くっきり。\nベルテッドギャロウェイの おびの ごせんぞ さまだよ。' },
+
+  { id:'canadienne', name:'カナディエンヌ', en:'Canadienne', country:'カナダ 🇨🇦',
+    p:{body:'#2a1a12',acc:'#100800',pat:'solid',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'カナダで いちばん ふるい うし！\n400ねん まえに フランスから ふねで やってきたよ。\nこげちゃ色で カナダの さむい ふゆも へっちゃら。' },
+
+  { id:'beefmaster', name:'ビーフマスター', en:'Beefmaster', country:'アメリカ 🇺🇸',
+    p:{body:'#B05830',acc:'#783010',pat:'solid',horns:'small',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'アメリカ テキサスで うまれた うし。\nブラフマン、ヘレフォード、ショートホーンの\n3しゅるいを かけあわせた「いいとこどり」の うしだよ！' },
+
+  { id:'senepol', name:'セネポール', en:'Senepol', country:'カリブ海（米領ヴァージン諸島） 🏝️',
+    p:{body:'#B04820',acc:'#782800',pat:'solid',horns:'none',ear:'droopy',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'カリブかいの しまで うまれた あかい うし。\nアフリカの ンダマの しそんで、\nみなみの しまの あつさにも つよいよ！' },
+
+  { id:'pineywoods', name:'パイニーウッズ', en:'Pineywoods', country:'アメリカ 🇺🇸',
+    p:{body:'#907048',acc:'#584020',pat:'spots',patC:'white',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'アメリカなんぶの まつばやしで くらす うし。\n500ねんまえに スペインじんが つれてきた うしの しそんで、\nじぶんの ちからで いきる のやまの うしだよ！' },
+
+  { id:'floridacracker', name:'フロリダクラッカー', en:'Florida Cracker', country:'アメリカ 🇺🇸',
+    p:{body:'#C09858',acc:'#806030',pat:'roan',patC:'white',horns:'medium',ear:'normal',spc:'none',muz:'#F4C2A1',nos:'#a06040'},
+    fact:'フロリダの ふるい うし。カウボーイの ムチの\n「パチン！」という おとから なまえが ついたよ。\nしっちや ぬまちでも げんきに くらせるんだ！' },
+
+  { id:'corriente', name:'コリエンテ', en:'Corriente', country:'メキシコ 🇲🇽',
+    p:{body:'#4a3828',acc:'#281808',pat:'spots',patC:'#907048',horns:'longhorn',ear:'normal',spc:'none',muz:'#D8B8A0',nos:'#806050'},
+    fact:'メキシコの ちいさくて すばしっこい うし！\nロデオの きょうぎで かつやくしているよ。\nはしるのが はやくて ジャンプも とくい なんだ！' },
+
+  { id:'randall', name:'ランドール', en:'Randall', country:'アメリカ 🇺🇸',
+    p:{body:'#F0F0EC',acc:'#888',pat:'roan',patC:'#3a4858',horns:'small',ear:'normal',spc:'none',muz:'#2a1a0a',nos:'#111'},
+    fact:'アメリカの とても めずらしい うし。\nあおみがかった しろくろの もようが きれい！\nいちどは ぜつめつしかけたけど、みんなの どりょくで まもられたよ。' },
 ];
 
 // =====================
@@ -522,12 +746,15 @@ function showScreen(id) {
 
 function showTitle() {
   document.getElementById('titleCount').textContent = state.collected.size;
+  document.getElementById('titleTotal').textContent = COWS.length;
+  document.getElementById('titleTotalSub').textContent = COWS.length;
   document.getElementById('titleCowSvg').innerHTML = genCow(COWS[0].p, 220, 165);
   showScreen('scTitle');
 }
 
 function showCollection() {
   document.getElementById('collCount').textContent = state.collected.size;
+  document.getElementById('collTotal').textContent = COWS.length;
   const grid = document.getElementById('collGrid');
   grid.innerHTML = '';
   COWS.forEach(cow => {
@@ -635,10 +862,11 @@ function nextQ() {
 
 function showFinal() {
   const n = state.collected.size;
-  const msg = n >= 50 ? '🌟🌟 コンプリート！！！' :
-              n >= 40 ? '🌟 すごい！あとすこし！' :
-              n >= 25 ? '⭐ はんぶん いじょう あつめた！' :
-              n >= 10 ? '🐄 いいね！もっとあつめよう！' : '🐄 まだまだ いっぱい いるよ！';
+  const total = COWS.length;
+  const msg = n >= total ? '🌟🌟 コンプリート！！！' :
+              n >= total*0.75 ? '🌟 すごい！あとすこし！' :
+              n >= total*0.5 ? '⭐ はんぶん いじょう あつめた！' :
+              n >= total*0.2 ? '🐄 いいね！もっとあつめよう！' : '🐄 まだまだ いっぱい いるよ！';
   document.getElementById('scQuiz').innerHTML = `
     <div style="text-align:center;padding:24px 10px;">
       <div style="font-size:3em;margin-bottom:10px;">🏆</div>
@@ -647,10 +875,10 @@ function showFinal() {
         スコア: <strong>${state.score}</strong> てん
       </div>
       <div style="font-size:1.1em;color:#5D3A1A;margin:10px 0;">
-        ずかん: ${n} / 50 ひき！
+        ずかん: ${n} / ${total} ひき！
       </div>
       <div style="background:rgba(255,255,255,0.7);border-radius:14px;padding:10px;margin:10px 0;font-size:0.95em;color:#5D3A1A;">
-        のこり <strong>${50-n}</strong>ひき！ また あそんで あつめよう！
+        のこり <strong>${total-n}</strong>ひき！ また あそんで あつめよう！
       </div>
       <div style="font-size:1.7em;margin:14px 0;">${msg}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
